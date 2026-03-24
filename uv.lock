@@ -2886,7 +2886,7 @@ wheels = [
 
 [[package]]
 name = "sits"
-version = "0.7.3"
+version = "0.7.5"
 source = { editable = "." }
 dependencies = [
     { name = "bottleneck" },
@@ -2894,6 +2894,7 @@ dependencies = [
     { name = "geogif" },
     { name = "geopandas" },
     { name = "imageio" },
+    { name = "matplotlib" },
     { name = "netcdf4", version = "1.7.3", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'ARM64' and sys_platform == 'win32'" },
     { name = "netcdf4", version = "1.7.4", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'ARM64' or sys_platform != 'win32'" },
     { name = "numpy" },
@@ -2946,6 +2947,7 @@ requires-dist = [
     { name = "geogif", specifier = ">=0.3" },
     { name = "geopandas", specifier = ">=1.1.2" },
     { name = "imageio", specifier = ">=2.37.2" },
+    { name = "matplotlib", specifier = ">=3.9.0" },
     { name = "matplotlib", marker = "extra == 'docs'", specifier = "==3.9.1" },
     { name = "netcdf4", specifier = ">=1.7.3" },
     { name = "numpy", specifier = ">=1.26.4" },

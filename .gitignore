@@ -6,7 +6,9 @@
 /prof
 
 # for now we dont track vcr.py cassettes, but this could change if needed.
-/tests/cassettes/*
+/tests/cassettes/
+**/cassettes/
+
 
 .ipynb_checkpoints
 .swp
