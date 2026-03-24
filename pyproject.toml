@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sits"
-version = "0.7.3"
+version = "0.7.5"
 description = "Online processing of Satellite Image Time Series"
 readme = "README.md"
 keywords = ["xarray", "datacube", "sits", "satellite", "time series", "STAC"]
@@ -47,6 +47,7 @@ dependencies = [
     "sktime>=0.40.1",
     "spyndex>=0.9.0",
     "xarray>=2025.6.1",
+    "matplotlib>=3.9.0",
 ]
 
 [project.urls]

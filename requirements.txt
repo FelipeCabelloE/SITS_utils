@@ -21,11 +21,4 @@ shapely>=2.1.2
 sktime>=0.40.1
 spyndex>=0.9.0
 xarray>=2025.6.1
-
-[docs]
-sphinx==7.4.7
-dask
-pyarrow
-sphinx_rtd_theme==2.0.0
-matplotlib==3.9.1
-sphinx-gallery==0.17.0
+matplotlib>=3.9.0"
