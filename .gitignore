@@ -23,3 +23,11 @@ test_arcachon.ipynb
 france_barkbeetle_lite_single.geojson
 .venv
 *.egg-info/
+
+# nox
+.nox/
+.ruff_cache/
+
+# coverage
+.coverage
+htmlcov/

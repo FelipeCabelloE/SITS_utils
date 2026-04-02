@@ -73,6 +73,10 @@ dev = [
     "pytest>=9.0.2",
     "build>=1.4.0",
     "twine>=6.2.0",
+    "nox",
+    "ruff",
+    "pytest-cov",
+    "pyright",
 ]
 
 [tool.setuptools.packages.find]
@@ -87,8 +91,31 @@ exclude = ["data*", "test*", "docs*", "examples*", "**/__pycache__"]
 fallback_version = "9999"
 
 [tool.pyright]
-include = ["sits/**", "tests/**"]                                                                                                                                
-exclude = ["**/__pycache__", "**/.pytest_cache", "**/build", "**/dist"]                                                                                          
-reportMissingImports = "warning"                                                                                                                                 
-reportMissingModuleSource = "warning"                                                                                                                            
+include = ["sits/**", "tests/**"]
+exclude = ["**/__pycache__", "**/.pytest_cache", "**/build", "**/dist"]
+reportMissingImports = "warning"
+reportMissingModuleSource = "warning"
 executionEnvironments = [{root = ".", extraPaths = ["tests/utils", "tests"]}]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.coverage.run]
+source = ["sits"]
+omit = ["*/tests/*", "*/__pycache__/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+]
