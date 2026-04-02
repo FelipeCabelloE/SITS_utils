@@ -2,6 +2,9 @@ import pytest
 import vcr
 import sys
 import os
+import time
+import warnings
+from pathlib import Path
 
 # Add test utils to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "utils"))
@@ -20,9 +23,33 @@ def vcr_cassette_dir(request):
 
 @pytest.fixture(scope="module")
 def stac_vcr(vcr_cassette_dir):
+    cassette_dir = Path(vcr_cassette_dir)
+
+    # Check if CI/CD or the user is forcing a refresh
+    force_refresh = os.environ.get("FORCE_REFRESH_CASSETTES", "false").lower() == "true"
+
+    if cassette_dir.exists():
+        current_time = time.time()
+        one_day_seconds = 24 * 60 * 60
+
+        for cassette_file in cassette_dir.glob("*.yaml"):
+            file_age = current_time - cassette_file.stat().st_mtime
+
+            # Delete if forced by environment variable OR if older than 24h (for local dev)
+            if force_refresh or file_age > one_day_seconds:
+                try:
+                    cassette_file.unlink(missing_ok=True)
+                    reason = "forced by env var" if force_refresh else "stale (>1 day)"
+                    print(f"\nDeleted {reason} VCR cassette: {cassette_file.name}")
+                except OSError as e:
+                    warnings.warn(
+                        f"Could not delete stale cassette {cassette_file.name}: {e}"
+                    )
+
     return vcr.VCR(
         cassette_library_dir=vcr_cassette_dir,
-        record_mode="all",  # Record once, then replay
+        # 'once' will automatically record new cassettes because we just deleted the stale ones
+        record_mode="new_episodes",
         match_on=["uri", "method"],
     )
 

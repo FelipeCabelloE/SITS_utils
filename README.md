@@ -120,7 +120,7 @@ docker build -t sits-gdal .
 # Then run the tests with persistent caching
 docker run --rm \
   -v uv-cache:/root/.cache/uv \
-  sits-test
+  sits-gdal
 
 
 ```
@@ -132,7 +132,7 @@ Or if you want to test live changes, you can Bind Mount your working directory a
 docker run --rm \
   -v uv-cache:/root/.cache/uv \
   -v $(pwd):/app \
-  sits-test
+  sits-gdal
 
 
 ```
